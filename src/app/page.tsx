@@ -192,7 +192,7 @@ export default function DashboardPage() {
             <StatCard title="通过率" value={`${data.passRate.toFixed(1)}%`} icon={CheckCircle2} color="green" subtitle={`${data.passCount} 条通过`} />
             <StatCard title="违规数" value={data.violationCount} icon={XCircle} color="red" />
             <StatCard
-              title="哈希链状态"
+              title="存证状态"
               value={data.chainValid ? "完整" : "断裂"}
               icon={Link2}
               color={data.chainValid ? "green" : "red"}

@@ -143,7 +143,7 @@ export default function DecisionDetailPage({
       <div className="mb-6 rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
         <div className="flex items-center gap-2">
           <Link2 size={16} className="text-blue-500" />
-          <h2 className="text-sm font-semibold text-slate-700">哈希链信息</h2>
+          <h2 className="text-sm font-semibold text-slate-700">存证信息</h2>
         </div>
         <div className="mt-4 flex items-center gap-4">
           <div className="flex-1 min-w-0">

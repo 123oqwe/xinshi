@@ -271,10 +271,10 @@ API Key 在注册组织时生成，只显示一次。也可通过 httpOnly cooki
 
 ## 哈希链说明
 
-- 每条决策的 hash = HMAC-SHA256(server_secret, prevHash + decision_content)
+- 每条决策的 hash = SHA-256 (plain hash, no server secret)
 - 第一条决策的 prevHash = "genesis"
 - 哈希链保证：篡改任何一条决策 → 后续所有 hash 不匹配 → verify-chain 检测到断裂
-- HMAC 使用服务器端密钥，即使数据库泄露也无法伪造有效哈希
+- SHA-256 纯哈希，不加服务器密钥，任何人可验证，符合《电子签名法》数据电文存证要求
 
 ---
 

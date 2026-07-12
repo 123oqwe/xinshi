@@ -173,7 +173,7 @@ export default function AuditPage() {
             </div>
             <div>
               <h2 className={`text-sm font-bold ${report.chainIntegrity.valid ? "text-green-800" : "text-red-800"}`}>
-                哈希链完整性: {report.chainIntegrity.valid ? "通过" : "断裂"}
+                存证完整性: {report.chainIntegrity.valid ? "通过" : "断裂"}
               </h2>
               <p className={`text-xs ${report.chainIntegrity.valid ? "text-green-600" : "text-red-600"}`}>
                 {report.chainIntegrity.valid
