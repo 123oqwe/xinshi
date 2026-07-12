@@ -60,6 +60,13 @@ model Decision {
   prevHash         String
   timestamp        DateTime @default(now())
   createdAt        DateTime @default(now())
+  // Product: decision lifecycle
+  status           String   @default("confirmed")  // pending | confirmed | rejected
+  // Product: outcome feedback (filled later by human or external system)
+  outcome          String?  // null | success | failure | partial
+  outcomeNote      String?
+  outcomeAmount    Float?   // loss amount if failure, savings if success
+  outcomeAt        DateTime?
   verifications    Verification[]
   creditEvents     CreditEvent[]
 }
@@ -83,5 +90,6 @@ model CreditEvent {
   decision    Decision @relation(fields: [decisionId], references: [id])
   delta       Int
   reason      String
+  source      String   @default("rule")  // rule | outcome | manual
   createdAt   DateTime @default(now())
 }

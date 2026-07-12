@@ -40,6 +40,14 @@ export async function POST(request: NextRequest) {
       data: { name, industry, contactEmail, apiKeyHash },
     });
 
+    // Auto-create demo data so the user sees value immediately
+    try {
+      const { seedDemoData } = await import("@/lib/seed");
+      await seedDemoData(org.id);
+    } catch (e) {
+      console.error("Seed demo data failed:", e);
+    }
+
     const response = NextResponse.json({ id: org.id, name: org.name, apiKey }, { status: 201 });
     response.cookies.set("xinshi_api_key", apiKey, {
       httpOnly: true,

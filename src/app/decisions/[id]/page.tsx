@@ -22,6 +22,11 @@ interface DecisionDetail {
   prevHash: string;
   timestamp: string;
   createdAt: string;
+  status: string;
+  outcome: string | null;
+  outcomeNote: string | null;
+  outcomeAmount: number | null;
+  outcomeAt: string | null;
   verifications: Array<{
     id: string;
     decisionId: string;
@@ -38,6 +43,7 @@ interface DecisionDetail {
     id: string;
     delta: number;
     reason: string;
+    source: string;
     createdAt: string;
   }>;
 }
