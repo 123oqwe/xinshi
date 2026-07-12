@@ -4,13 +4,12 @@
  * 用法: npx tsx scripts/seed.ts
  */
 import { PrismaClient } from "../src/generated/prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import path from "path";
+
+
 import { computeDecisionHash, GENESIS_HASH, generateApiKey, hashApiKey } from "../src/lib/hashchain";
 
-const dbPath = path.join(process.cwd(), "prisma", "dev.db");
-const adapter = new PrismaBetterSqlite3({ url: dbPath });
-const prisma = new PrismaClient({ adapter });
+
+const prisma = new PrismaClient({ adapter: new (require("@prisma/adapter-pg").PrismaPg)({ connectionString: process.env.DATABASE_URL }) });
 
 async function main() {
   await prisma.creditEvent.deleteMany({});
