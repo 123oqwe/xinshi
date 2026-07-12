@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Organization {
+  id           String   @id @default(uuid())
+  name         String
+  industry     String
+  contactEmail String
+  apiKeyHash   String   @unique
+  createdAt    DateTime @default(now())
+  assistants   AiAssistant[]
+  rules        Rule[]
+  decisions    Decision[]
+}
+
+model AiAssistant {
+  id           String   @id @default(uuid())
+  orgId        String
+  org          Organization @relation(fields: [orgId], references: [id])
+  name         String
+  description  String
+  modelVersion String
+  capabilities String
+  creditScore  Int      @default(70)
+  status       String   @default("active")
+  createdAt    DateTime @default(now())
+  decisions    Decision[]
+  creditEvents CreditEvent[]
+}
+
+model Rule {
+  id        String   @id @default(uuid())
+  orgId     String
+  org       Organization @relation(fields: [orgId], references: [id])
+  name      String
+  type      String
+  config    String
+  enabled   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  verifications Verification[]
+}
+
+model Decision {
+  id               String   @id @default(uuid())
+  orgId            String
+  org              Organization @relation(fields: [orgId], references: [id])
+  assistantId      String
+  assistant        AiAssistant @relation(fields: [assistantId], references: [id])
+  decisionType     String
+  inputData        String
+  reasoningSummary String
+  outputResult     String
+  hash             String   @unique
+  prevHash         String
+  timestamp        DateTime @default(now())
+  createdAt        DateTime @default(now())
+  verifications    Verification[]
+  creditEvents     CreditEvent[]
+}
+
+model Verification {
+  id         String   @id @default(uuid())
+  decisionId String
+  decision   Decision @relation(fields: [decisionId], references: [id])
+  ruleId     String
+  rule       Rule     @relation(fields: [ruleId], references: [id])
+  result     String
+  detail     String
+  createdAt  DateTime @default(now())
+}
+
+model CreditEvent {
+  id          String   @id @default(uuid())
+  assistantId String
+  assistant   AiAssistant @relation(fields: [assistantId], references: [id])
+  decisionId  String
+  decision    Decision @relation(fields: [decisionId], references: [id])
+  delta       Int
+  reason      String
+  createdAt   DateTime @default(now())
+}
